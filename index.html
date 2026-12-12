@@ -1,569 +1,1236 @@
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Santos Correia — Cypher Hub</title>
+    <meta name="theme-color" content="#09090b">
+    <meta name="description" content="Santos — CYPHER HUB. Projectos, inteligência artificial, aplicações e canais oficiais.">
+    <title>Santos — Cypher Hub</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
     <style>
         :root {
-            --bg: #09090b;
-            --surface: #121215;
-            --surface-hover: #18181c;
-            --border: #222226;
-            --border-hover: #38383f;
-            --text-primary: #fafafa;
-            --text-secondary: #a1a1aa;
-            --text-tertiary: #71717a;
-            --accent: #ffffff;
-            --online: #10b981;
+            --bg:#09090b;
+            --surface:#121215;
+            --surface-hover:#19191e;
+            --border:#25252b;
+            --border-hover:#41414a;
+            --text-primary:#fafafa;
+            --text-secondary:#a1a1aa;
+            --text-tertiary:#71717a;
+            --online:#10b981;
+            --fb-blue:#1877f2;
+            --ad-gold:#f59e0b;
+            --ad-gold-bright:#fbbf24;
         }
 
         * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            -webkit-tap-highlight-color:transparent;
         }
+
+        html { scroll-behavior:smooth; }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg);
-            color: var(--text-primary);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            padding: 40px 20px;
-            user-select: none;
-            /* Padrão técnico discreto no fundo */
-            background-image: radial-gradient(#27272a 1px, transparent 1px);
-            background-size: 24px 24px;
+            font-family:'Inter',sans-serif;
+            background:var(--bg);
+            color:var(--text-primary);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            padding:40px 20px;
+            user-select:none;
+            background-image:radial-gradient(#27272a 1px,transparent 1px);
+            background-size:24px 24px;
         }
 
-        /* Vinheta suave para focar no centro */
         body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(circle at center, transparent 0%, var(--bg) 85%);
-            pointer-events: none;
-            z-index: 0;
+            content:"";
+            position:fixed;
+            inset:0;
+            background:radial-gradient(circle at center,transparent 0%,var(--bg) 85%);
+            pointer-events:none;
+            z-index:0;
         }
 
         .container {
-            width: 100%;
-            max-width: 480px;
-            position: relative;
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
+            width:100%;
+            max-width:480px;
+            position:relative;
+            z-index:1;
+            display:flex;
+            flex-direction:column;
         }
 
-        /* Barra Superior */
         .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 36px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:36px;
         }
 
         .status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 12px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 99px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            color: var(--text-secondary);
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            padding:7px 13px;
+            background:var(--surface);
+            border:1px solid var(--border);
+            border-radius:99px;
+            font-family:'JetBrains Mono',monospace;
+            font-size:.72rem;
+            color:var(--text-secondary);
         }
 
         .status-dot {
-            width: 7px;
-            height: 7px;
-            background-color: var(--online);
-            border-radius: 50%;
-            box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+            width:7px;
+            height:7px;
+            background:var(--online);
+            border-radius:50%;
+            box-shadow:0 0 10px rgba(16,185,129,.6);
         }
 
         .share-btn {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: var(--text-secondary);
-            padding: 8px 14px;
-            border-radius: 10px;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-            transition: all 0.2s ease;
+            background:var(--surface);
+            border:1px solid var(--border);
+            color:var(--text-secondary);
+            padding:9px 14px;
+            border-radius:10px;
+            font-family:'Inter',sans-serif;
+            font-size:.8rem;
+            font-weight:500;
+            display:flex;
+            align-items:center;
+            gap:7px;
+            cursor:pointer;
+            transition:.2s ease;
         }
 
         .share-btn:hover {
-            background: var(--surface-hover);
-            border-color: var(--border-hover);
-            color: var(--text-primary);
+            background:var(--surface-hover);
+            border-color:var(--border-hover);
+            color:white;
         }
 
-        /* Cabeçalho do Perfil (Alinhado à esquerda para um look mais editorial) */
         .profile {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            margin-bottom: 36px;
-            animation: fadeIn 0.5s ease-out;
+            display:flex;
+            align-items:center;
+            gap:18px;
+            margin-bottom:38px;
+            animation:fadeIn .5s ease-out;
         }
 
         .avatar {
-            width: 72px;
-            height: 72px;
-            border-radius: 18px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            flex-shrink: 0;
-            overflow: hidden;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            width:82px;
+            height:82px;
+            border-radius:50%;
+            background:var(--surface);
+            border:2px solid #38383f;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            flex-shrink:0;
+            overflow:hidden;
+            box-shadow:0 0 25px rgba(255,255,255,.04);
         }
 
         .avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            object-position:center;
         }
 
         .profile-info h1 {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 1.35rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 4px;
+            font-family:'Plus Jakarta Sans',sans-serif;
+            font-size:1.45rem;
+            font-weight:800;
+            letter-spacing:-.04em;
+            display:flex;
+            align-items:center;
+            gap:7px;
+            margin-bottom:5px;
         }
 
-        .verified-icon {
-            color: var(--text-primary);
-            font-size: 0.9rem;
+        .verified-fb {
+            width:19px;
+            height:19px;
+            border-radius:50%;
+            background:var(--fb-blue);
+            color:white;
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            font-size:.65rem;
+            flex-shrink:0;
+            box-shadow:0 0 0 3px rgba(24,119,242,.13);
         }
 
         .profile-info p {
-            color: var(--text-secondary);
-            font-size: 0.88rem;
-            line-height: 1.5;
+            color:var(--text-secondary);
+            font-size:.86rem;
+            line-height:1.6;
         }
 
-        /* Títulos de Secção */
         .section-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 12px;
-            padding: 0 2px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            margin-bottom:13px;
+            padding:0 2px;
         }
 
         .section-title {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-tertiary);
+            font-family:'JetBrains Mono',monospace;
+            font-size:.72rem;
+            text-transform:uppercase;
+            letter-spacing:.09em;
+            color:var(--text-tertiary);
         }
 
-        /* Grelha de Projectos Principais (Bento Style) */
         .projects-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 28px;
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:13px;
+            margin-bottom:34px;
         }
 
         .project-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 18px;
-            text-decoration: none;
-            color: var(--text-primary);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            min-height: 148px;
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-            animation: slideUp 0.5s ease-out backwards;
+            background:linear-gradient(145deg,#151519,#101013);
+            border:1px solid var(--border);
+            border-radius:17px;
+            padding:19px;
+            text-decoration:none;
+            color:var(--text-primary);
+            display:flex;
+            flex-direction:column;
+            justify-content:space-between;
+            min-height:155px;
+            transition:.25s cubic-bezier(.16,1,.3,1);
+            box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+            animation:slideUp .5s ease-out backwards;
         }
 
-        .project-card:nth-child(2) {
-            animation-delay: 0.08s;
-        }
+        .project-card:nth-child(2) { animation-delay:.08s; }
 
         .project-card:hover {
-            background: var(--surface-hover);
-            border-color: var(--border-hover);
-            transform: translateY(-2px);
+            background:var(--surface-hover);
+            border-color:var(--border-hover);
+            transform:translateY(-4px);
+            box-shadow:0 12px 30px rgba(0,0,0,.25);
         }
 
         .project-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 20px;
+            display:flex;
+            justify-content:space-between;
+            align-items:flex-start;
+            margin-bottom:20px;
         }
 
         .project-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: #1c1c21;
-            border: 1px solid #2a2a30;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-            color: var(--text-primary);
+            width:40px;
+            height:40px;
+            border-radius:11px;
+            background:#202026;
+            border:1px solid #303039;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:1rem;
+            color:white;
         }
 
         .arrow-diagonal {
-            color: var(--text-tertiary);
-            font-size: 0.85rem;
-            transition: transform 0.2s ease, color 0.2s ease;
+            color:var(--text-tertiary);
+            font-size:.85rem;
+            transition:.2s ease;
         }
 
         .project-card:hover .arrow-diagonal {
-            color: var(--text-primary);
-            transform: translate(2px, -2px);
+            color:white;
+            transform:translate(3px,-3px);
         }
 
         .project-title {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-weight: 600;
-            font-size: 0.98rem;
-            margin-bottom: 4px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
+            font-family:'Plus Jakarta Sans',sans-serif;
+            font-weight:700;
+            font-size:.98rem;
+            margin-bottom:5px;
+            display:flex;
+            align-items:center;
+            gap:7px;
         }
 
         .badge-tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.65rem;
-            padding: 2px 6px;
-            border-radius: 5px;
-            background: #27272a;
-            color: #e4e4e7;
-            font-weight: 500;
+            font-family:'JetBrains Mono',monospace;
+            font-size:.62rem;
+            padding:3px 6px;
+            border-radius:5px;
+            background:#27272a;
+            color:#e4e4e7;
+            font-weight:500;
         }
 
         .project-desc {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            line-height: 1.4;
+            font-size:.79rem;
+            color:var(--text-secondary);
+            line-height:1.5;
         }
 
-        /* Lista de Links / Comunidade */
         .links-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+            display:flex;
+            flex-direction:column;
+            gap:11px;
         }
 
         .link-row {
-            display: flex;
-            align-items: center;
-            padding: 14px 16px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            text-decoration: none;
-            color: var(--text-primary);
-            transition: all 0.2s ease;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
-            animation: slideUp 0.5s ease-out backwards;
+            display:flex;
+            align-items:center;
+            padding:15px 16px;
+            background:var(--surface);
+            border:1px solid var(--border);
+            border-radius:15px;
+            text-decoration:none;
+            color:var(--text-primary);
+            transition:.22s ease;
+            box-shadow:inset 0 1px 0 rgba(255,255,255,.03);
+            animation:slideUp .5s ease-out backwards;
         }
 
-        .link-row:nth-child(1) { animation-delay: 0.14s; }
-        .link-row:nth-child(2) { animation-delay: 0.20s; }
-        .link-row:nth-child(3) { animation-delay: 0.26s; }
+        .link-row:nth-child(1) { animation-delay:.14s; }
+        .link-row:nth-child(2) { animation-delay:.20s; }
+        .link-row:nth-child(3) { animation-delay:.26s; }
+        .link-row:nth-child(4) { animation-delay:.32s; }
 
         .link-row:hover {
-            background: var(--surface-hover);
-            border-color: var(--border-hover);
-            transform: translateX(3px);
+            background:var(--surface-hover);
+            border-color:var(--border-hover);
+            transform:translateX(4px);
         }
 
         .row-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 9px;
-            background: #1a1a1e;
-            border: 1px solid #26262b;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-            margin-right: 14px;
-            flex-shrink: 0;
-            color: var(--text-secondary);
-            transition: color 0.2s ease;
+            width:38px;
+            height:38px;
+            border-radius:10px;
+            background:#1a1a1e;
+            border:1px solid #29292f;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:1rem;
+            margin-right:14px;
+            flex-shrink:0;
+            color:var(--text-secondary);
+            transition:.2s ease;
         }
 
-        .link-row:hover .row-icon.wa { color: #25d366; }
-        .link-row:hover .row-icon.yt { color: #ff4444; }
-        .link-row:hover .row-icon.fb { color: #3b82f6; }
+        .row-icon.wa { color:#25d366; }
+        .row-icon.yt { color:#ff4444; }
+        .row-icon.fb { color:#3b82f6; }
+        .row-icon.li { color:#0a66c2; }
 
-        .row-content {
-            flex: 1;
-        }
+        .link-row:hover .row-icon { transform:scale(1.07); }
+
+        .row-content { flex:1; min-width:0; }
 
         .row-title {
-            font-size: 0.92rem;
-            font-weight: 500;
-            margin-bottom: 2px;
+            font-size:.91rem;
+            font-weight:600;
+            margin-bottom:3px;
         }
 
         .row-desc {
-            font-size: 0.78rem;
-            color: var(--text-tertiary);
+            font-size:.76rem;
+            color:var(--text-tertiary);
+            line-height:1.4;
         }
 
         .row-arrow {
-            color: var(--text-tertiary);
-            font-size: 0.8rem;
-            transition: color 0.2s ease;
+            color:var(--text-tertiary);
+            font-size:.8rem;
+            margin-left:8px;
         }
 
-        .link-row:hover .row-arrow {
-            color: var(--text-primary);
-        }
+        .link-row:hover .row-arrow { color:white; }
 
-        /* Rodapé */
         footer {
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: var(--text-tertiary);
-            font-size: 0.78rem;
+            margin-top:42px;
+            padding-top:21px;
+            border-top:1px solid var(--border);
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            color:var(--text-tertiary);
+            font-size:.76rem;
         }
 
         footer span.mono {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
+            font-family:'JetBrains Mono',monospace;
+            font-size:.7rem;
         }
 
-        /* Toast minimalista */
         .toast {
-            position: fixed;
-            bottom: 24px;
-            left: 50%;
-            transform: translateX(-50%) translateY(60px);
-            background: #fafafa;
-            color: #09090b;
-            padding: 10px 18px;
-            border-radius: 10px;
-            font-size: 0.82rem;
-            font-weight: 500;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
-            opacity: 0;
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-            z-index: 100;
+            position:fixed;
+            bottom:24px;
+            left:50%;
+            transform:translateX(-50%) translateY(60px);
+            background:#fafafa;
+            color:#09090b;
+            padding:11px 18px;
+            border-radius:10px;
+            font-size:.82rem;
+            font-weight:600;
+            box-shadow:0 12px 30px rgba(0,0,0,.6);
+            opacity:0;
+            transition:.25s ease;
+            z-index:300;
+            white-space:nowrap;
         }
 
         .toast.show {
-            transform: translateX(-50%) translateY(0);
-            opacity: 1;
+            transform:translateX(-50%) translateY(0);
+            opacity:1;
         }
 
-        /* Responsividade para ecrãs muito pequenos */
-        @media (max-width: 400px) {
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-            .project-card {
-                min-height: auto;
-            }
-            .profile {
-                flex-direction: column;
-                text-align: center;
+        /* ANÚNCIO ZULTI */
+
+        .ad-overlay {
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,.82);
+            backdrop-filter:blur(7px);
+            display:none;
+            align-items:center;
+            justify-content:center;
+            padding:20px;
+            z-index:200;
+            opacity:0;
+            transition:opacity .25s ease;
+        }
+
+        .ad-overlay.active {
+            display:flex;
+            opacity:1;
+            animation:overlayReveal .45s ease both;
+        }
+
+        .ad-modal {
+            position:relative;
+            isolation:isolate;
+            width:100%;
+            max-width:390px;
+            background:linear-gradient(165deg,#1b1b21 0%,#101014 100%);
+            border:1px solid rgba(245,158,11,.45);
+            border-radius:21px;
+            overflow:hidden;
+            box-shadow:0 24px 60px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.08);
+            transform:scale(.94) translateY(10px);
+            transition:transform .25s cubic-bezier(.16,1,.3,1);
+        }
+
+        .ad-modal::before {
+            content:"";
+            position:absolute;
+            inset:-2px;
+            border-radius:22px;
+            padding:1px;
+            background:linear-gradient(130deg,transparent,#fbbf24,#fff2b8,#f59e0b,transparent);
+            background-size:300% 300%;
+            animation:goldBorder 4s linear infinite;
+            z-index:-1;
+            pointer-events:none;
+        }
+
+        .ad-modal::after {
+            content:"";
+            position:absolute;
+            width:180px;
+            height:180px;
+            border-radius:50%;
+            background:rgba(245,158,11,.13);
+            filter:blur(55px);
+            top:-90px;
+            left:50%;
+            transform:translateX(-50%);
+            z-index:-1;
+            pointer-events:none;
+            animation:goldenGlow 3s ease-in-out infinite alternate;
+        }
+
+        .ad-overlay.active .ad-modal {
+            transform:scale(1) translateY(0);
+            animation:zultiEntrance .65s cubic-bezier(.16,1,.3,1) both;
+        }
+
+        .ad-modal-header {
+            position:relative;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            padding:11px 14px;
+            background:rgba(245,158,11,.12);
+            border-bottom:1px solid rgba(245,158,11,.22);
+            min-height:46px;
+        }
+
+        .ad-modal-meta {
+            display:flex;
+            align-items:center;
+            gap:8px;
+            font-family:'JetBrains Mono',monospace;
+            font-size:.68rem;
+            color:var(--ad-gold-bright);
+        }
+
+        .ad-pill {
+            background:var(--ad-gold);
+            color:#09090b;
+            font-weight:700;
+            padding:3px 7px;
+            border-radius:4px;
+            font-size:.6rem;
+            animation:adPulse 1.8s ease-in-out infinite;
+        }
+
+        .ad-wait-badge {
+            font-family:'JetBrains Mono',monospace;
+            font-size:.7rem;
+            color:var(--text-tertiary);
+            background:rgba(255,255,255,.04);
+            border:1px solid var(--border);
+            padding:5px 9px;
+            border-radius:8px;
+            animation:badgeAttention 1.5s ease-in-out infinite;
+        }
+
+        .ad-close-btn {
+            display:none;
+            align-items:center;
+            gap:5px;
+            background:#27272a;
+            border:1px solid #3f3f46;
+            color:#fafafa;
+            padding:6px 10px;
+            border-radius:8px;
+            font-family:'JetBrains Mono',monospace;
+            font-size:.72rem;
+            font-weight:600;
+            cursor:pointer;
+            transition:.18s ease;
+        }
+
+        .ad-close-btn.visible { display:inline-flex; }
+
+        .ad-close-btn:hover {
+            background:#ef4444;
+            border-color:#ef4444;
+            color:white;
+        }
+
+        .ad-modal-body {
+            padding:26px 21px 23px;
+            text-align:center;
+        }
+
+        .ad-logo-wrap {
+            position:relative;
+            width:62px;
+            height:62px;
+            margin:0 auto 16px;
+            border-radius:17px;
+            background:#1c1c22;
+            border:1px solid rgba(245,158,11,.35);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            overflow:hidden;
+            animation:logoFloat 3s ease-in-out infinite;
+            box-shadow:0 0 25px rgba(245,158,11,.12);
+        }
+
+        .ad-logo-wrap img {
+            width:38px;
+            height:38px;
+            object-fit:contain;
+        }
+
+        .fallback-wallet {
+            display:none;
+            color:var(--ad-gold-bright);
+            font-size:1.4rem;
+        }
+
+        .ad-logo-wrap.is-fallback img { display:none; }
+        .ad-logo-wrap.is-fallback .fallback-wallet { display:inline-block; }
+
+        .ad-logo-wrap::after {
+            content:"";
+            position:absolute;
+            inset:-50%;
+            background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.25) 50%,transparent 60%);
+            transform:translateX(-100%) rotate(20deg);
+            animation:logoShine 4s ease-in-out infinite;
+            pointer-events:none;
+        }
+
+        .ad-modal-title {
+            font-family:'Plus Jakarta Sans',sans-serif;
+            font-size:1.24rem;
+            font-weight:800;
+            line-height:1.35;
+            color:white;
+            margin-bottom:9px;
+        }
+
+        .ad-modal-title span {
+            display:inline-block;
+            color:var(--ad-gold-bright);
+            text-shadow:0 0 18px rgba(251,191,36,.35);
+            animation:moneyGlow 2s ease-in-out infinite;
+        }
+
+        .ad-modal-desc {
+            font-size:.84rem;
+            color:var(--text-secondary);
+            line-height:1.55;
+            margin-bottom:21px;
+        }
+
+        .ad-action-btn {
+            position:relative;
+            overflow:hidden;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:9px;
+            width:100%;
+            padding:14px 16px;
+            border-radius:12px;
+            border:0;
+            background:linear-gradient(180deg,#fbbf24 0%,#f59e0b 100%);
+            color:#09090b;
+            text-decoration:none;
+            font-family:'Plus Jakarta Sans',sans-serif;
+            font-size:.92rem;
+            font-weight:800;
+            box-shadow:0 8px 22px rgba(245,158,11,.32);
+            transition:.18s ease;
+            cursor:pointer;
+            animation:buttonAttention 2.5s ease-in-out infinite;
+        }
+
+        .ad-action-btn::before {
+            content:"";
+            position:absolute;
+            top:0;
+            left:-120%;
+            width:80%;
+            height:100%;
+            background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+            transform:skewX(-20deg);
+            animation:buttonShine 3.5s ease-in-out infinite;
+        }
+
+        .ad-action-btn span,
+        .ad-action-btn i {
+            position:relative;
+            z-index:1;
+        }
+
+        .ad-action-btn:hover {
+            transform:translateY(-2px);
+            filter:brightness(1.06);
+        }
+
+        .ad-action-btn:active { transform:scale(.97); }
+
+        /* PROCESSAMENTO */
+
+        .ad-screen { display:none; }
+        .ad-screen.active { display:block; animation:screenIn .4s ease both; }
+
+        .processing-icon {
+            width:75px;
+            height:75px;
+            margin:5px auto 20px;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:rgba(245,158,11,.12);
+            border:1px solid rgba(245,158,11,.3);
+            color:#fbbf24;
+            font-size:2rem;
+        }
+
+        .processing-icon i {
+            animation:spin 1.2s linear infinite;
+        }
+
+        .progress-track {
+            height:9px;
+            width:100%;
+            background:#292930;
+            border-radius:20px;
+            overflow:hidden;
+            margin:22px 0 12px;
+        }
+
+        .progress-fill {
+            height:100%;
+            width:0;
+            border-radius:20px;
+            background:linear-gradient(90deg,#f59e0b,#fde68a);
+            transition:width 2.4s linear;
+        }
+
+        .processing-note {
+            color:var(--text-tertiary);
+            font-size:.72rem;
+            line-height:1.5;
+        }
+
+        /* RESULTADO VERDE */
+
+        .result-screen {
+            background:linear-gradient(160deg,#092b1c,#071910);
+            margin:-26px -21px -23px;
+            padding:30px 21px 25px;
+            border-top:1px solid rgba(16,185,129,.3);
+        }
+
+        .result-icon {
+            width:78px;
+            height:78px;
+            margin:0 auto 16px;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:rgba(16,185,129,.16);
+            border:2px solid #10b981;
+            color:#34d399;
+            font-size:2.2rem;
+            box-shadow:0 0 30px rgba(16,185,129,.22);
+            animation:successPop .55s cubic-bezier(.16,1,.3,1) both;
+        }
+
+        .result-title {
+            color:#ecfdf5;
+            font-family:'Plus Jakarta Sans',sans-serif;
+            font-size:1.3rem;
+            font-weight:800;
+            margin-bottom:8px;
+        }
+
+        .result-amount {
+            color:#4ade80;
+            font-family:'Plus Jakarta Sans',sans-serif;
+            font-size:2.8rem;
+            font-weight:800;
+            letter-spacing:-.05em;
+            margin:12px 0;
+            text-shadow:0 0 25px rgba(74,222,128,.25);
+        }
+
+        .result-desc {
+            color:#bbf7d0;
+            font-size:.82rem;
+            line-height:1.6;
+            margin-bottom:19px;
+        }
+
+        .result-notice {
+            color:#86efac;
+            font-size:.7rem;
+            line-height:1.5;
+            margin-top:13px;
+        }
+
+        .withdraw-btn {
+            background:linear-gradient(180deg,#34d399,#059669);
+            color:#042f1e;
+            box-shadow:0 8px 24px rgba(16,185,129,.25);
+            animation:none;
+        }
+
+        .withdraw-btn:hover { filter:brightness(1.1); }
+
+        .withdraw-btn::before {
+            background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
+        }
+
+        @media (max-width:400px) {
+            body { padding:28px 16px; }
+            .projects-grid { grid-template-columns:1fr; }
+            .project-card { min-height:140px; }
+            .profile { gap:14px; }
+            .avatar { width:70px; height:70px; }
+            .profile-info h1 { font-size:1.25rem; }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            *,*::before,*::after {
+                animation-duration:.01ms !important;
+                transition-duration:.01ms !important;
+                scroll-behavior:auto !important;
             }
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+        @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+        @keyframes slideUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes overlayReveal { from{opacity:0} to{opacity:1} }
+
+        @keyframes zultiEntrance {
+            0% { opacity:0;transform:scale(.82) translateY(35px); }
+            70% { transform:scale(1.025) translateY(-3px); }
+            100% { opacity:1;transform:scale(1) translateY(0); }
         }
 
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes goldBorder { 0%{background-position:0% 50%} 100%{background-position:300% 50%} }
+        @keyframes goldenGlow {
+            from { opacity:.35;transform:translateX(-50%) scale(.8); }
+            to { opacity:.85;transform:translateX(-50%) scale(1.2); }
+        }
+
+        @keyframes adPulse {
+            0%,100% { box-shadow:0 0 0 0 rgba(245,158,11,.3); }
+            50% { box-shadow:0 0 0 6px rgba(245,158,11,0); }
+        }
+
+        @keyframes logoFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+        @keyframes logoShine {
+            0%,65% { transform:translateX(-100%) rotate(20deg); }
+            85%,100% { transform:translateX(100%) rotate(20deg); }
+        }
+
+        @keyframes moneyGlow {
+            0%,100% { text-shadow:0 0 8px rgba(251,191,36,.2); }
+            50% { text-shadow:0 0 22px rgba(251,191,36,.75); }
+        }
+
+        @keyframes buttonAttention {
+            0%,100% { box-shadow:0 8px 22px rgba(245,158,11,.25); }
+            50% { box-shadow:0 8px 32px rgba(245,158,11,.55); }
+        }
+
+        @keyframes buttonShine {
+            0%,60% { left:-120%; }
+            85%,100% { left:150%; }
+        }
+
+        @keyframes badgeAttention { 0%,100%{opacity:1} 50%{opacity:.65} }
+        @keyframes spin { to{transform:rotate(360deg)} }
+        @keyframes screenIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+        @keyframes successPop {
+            0% { opacity:0;transform:scale(.5); }
+            70% { transform:scale(1.12); }
+            100% { opacity:1;transform:scale(1); }
         }
     </style>
 </head>
+
 <body>
 
-    <main class="container">
-        <!-- Barra Superior -->
-        <div class="top-bar">
-            <div class="status-pill">
-                <span class="status-dot"></span>
-                cypher.hub
+<main class="container">
+
+    <div class="top-bar">
+        <div class="status-pill">
+            <span class="status-dot"></span>
+            cypher.hub
+        </div>
+
+        <button class="share-btn" onclick="sharePage()" title="Partilhar página">
+            <i class="fa-solid fa-arrow-up-from-bracket"></i>
+            <span>Partilhar</span>
+        </button>
+    </div>
+
+    <header class="profile">
+        <div class="avatar">
+            <img src="avatar.jpeg" alt="Avatar de Santos">
+        </div>
+
+        <div class="profile-info">
+            <h1>
+                Santos
+                <span class="verified-fb" title="Conta Verificada">
+                    <i class="fa-solid fa-check"></i>
+                </span>
+            </h1>
+            <p>Desenvolvimento Web, Inteligência Artificial, Apps & Conteúdo Digital.</p>
+        </div>
+    </header>
+
+    <div class="section-header">
+        <span class="section-title">01 / Projectos</span>
+    </div>
+
+    <div class="projects-grid">
+
+        <a href="https://cypher-ai-sigma.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card">
+            <div class="project-top">
+                <div class="project-icon"><i class="fa-solid fa-terminal"></i></div>
+                <i class="fa-solid fa-arrow-up-right-from-square arrow-diagonal"></i>
             </div>
-            <button class="share-btn" onclick="sharePage()" title="Partilhar página">
-                <i class="fa-solid fa-arrow-up-from-bracket"></i>
-                <span>Partilhar</span>
+            <div>
+                <div class="project-title">
+                    Cypher AI
+                    <span class="badge-tag">v1.0</span>
+                </div>
+                <div class="project-desc">Assistente e ferramentas de IA</div>
+            </div>
+        </a>
+
+        <a href="https://cypher-site-taupe.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card">
+            <div class="project-top">
+                <div class="project-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <i class="fa-solid fa-arrow-up-right-from-square arrow-diagonal"></i>
+            </div>
+            <div>
+                <div class="project-title">App Store</div>
+                <div class="project-desc">Download gratuito dos meus apps</div>
+            </div>
+        </a>
+
+    </div>
+
+    <div class="section-header">
+        <span class="section-title">02 / Comunidade & Canais</span>
+    </div>
+
+    <div class="links-list">
+
+        <a href="https://www.linkedin.com/in/santos-correia-5527243a2" target="_blank" rel="noopener noreferrer" class="link-row">
+            <div class="row-icon li"><i class="fa-brands fa-linkedin-in"></i></div>
+            <div class="row-content">
+                <div class="row-title">LinkedIn</div>
+                <div class="row-desc">Perfil profissional e conexões</div>
+            </div>
+            <i class="fa-solid fa-chevron-right row-arrow"></i>
+        </a>
+
+        <a href="https://whatsapp.com/channel/0029Vb6uL7E1yT1zYC3iPw11" target="_blank" rel="noopener noreferrer" class="link-row">
+            <div class="row-icon wa"><i class="fa-brands fa-whatsapp"></i></div>
+            <div class="row-content">
+                <div class="row-title">Canal Oficial no WhatsApp</div>
+                <div class="row-desc">Actualizações e ficheiros em primeira mão</div>
+            </div>
+            <i class="fa-solid fa-chevron-right row-arrow"></i>
+        </a>
+
+        <a href="https://www.youtube.com/channel/UCKaQ4-2Z76yYuxqxEXJEWCg" target="_blank" rel="noopener noreferrer" class="link-row">
+            <div class="row-icon yt"><i class="fa-brands fa-youtube"></i></div>
+            <div class="row-content">
+                <div class="row-title">CYPHER NET VPN</div>
+                <div class="row-desc">Tutoriais técnicos e demonstrações</div>
+            </div>
+            <i class="fa-solid fa-chevron-right row-arrow"></i>
+        </a>
+
+        <a href="https://www.facebook.com/profile.php?id=100069311973553" target="_blank" rel="noopener noreferrer" class="link-row">
+            <div class="row-icon fb"><i class="fa-brands fa-facebook-f"></i></div>
+            <div class="row-content">
+                <div class="row-title">Página no Facebook</div>
+                <div class="row-desc">Publicações e novidades da comunidade</div>
+            </div>
+            <i class="fa-solid fa-chevron-right row-arrow"></i>
+        </a>
+
+    </div>
+
+    <footer>
+        <span>© <span id="year"></span> Santos · CYPHER HUB</span>
+        <span class="mono">CYPHER HUB</span>
+    </footer>
+
+</main>
+
+<!-- ANÚNCIO ZULTI -->
+<div id="zulti-ad-overlay" class="ad-overlay" role="dialog" aria-modal="true" aria-labelledby="zulti-ad-title">
+
+    <div class="ad-modal">
+
+        <div class="ad-modal-header">
+            <div class="ad-modal-meta">
+                <span class="ad-pill">AD</span>
+                <span>zulti.com</span>
+            </div>
+
+            <span id="ad-wait-badge" class="ad-wait-badge">Fechar em 5s</span>
+
+            <button id="ad-close-btn" type="button" class="ad-close-btn" onclick="closeZultiAd()">
+                <span>Fechar</span>
+                <span>✕</span>
             </button>
         </div>
 
-        <!-- Perfil -->
-        <header class="profile">
-            <div class="avatar">
-                <img src="avatar.jpg" alt="Avatar de Santos Correia">
+        <div class="ad-modal-body">
+
+            <!-- PRIMEIRA ETAPA -->
+            <div id="offer-screen" class="ad-screen active">
+
+                <div class="ad-logo-wrap" id="zulti-modal-logo">
+                    <img
+                        src="https://zulti.com/favicon.ico"
+                        alt="Ícone Zulti"
+                        onload="if(this.naturalWidth===0)this.parentElement.classList.add('is-fallback')"
+                        onerror="this.parentElement.classList.add('is-fallback')"
+                    >
+                    <i class="fa-solid fa-wallet fallback-wallet"></i>
+                </div>
+
+                <h2 id="zulti-ad-title" class="ad-modal-title">
+                    🎁 Ganhe <span>10 USD</span> na Zulti!
+                </h2>
+
+                <p id="zulti-ad-desc" class="ad-modal-desc">
+                    Aproveite esta oferta promocional para novos utilizadores. Descubra como participar e consulte as condições na plataforma.
+                </p>
+
+                <button
+                    id="zulti-ad-link"
+                    type="button"
+                    class="ad-action-btn"
+                    onclick="startOfferProcessing()"
+                >
+                    <span>RECEBER A MINHA OFERTA</span>
+                    <i class="fa-solid fa-gift"></i>
+                </button>
+
             </div>
-            <div class="profile-info">
-                <h1>
-                    Santos Correia
-                    <i class="fa-solid fa-circle-check verified-icon" title="Criador Oficial"></i>
-                </h1>
-                <p>Desenvolvimento Web, Inteligência Artificial, Apps & Conteúdo Digital.</p>
+
+            <!-- SEGUNDA ETAPA: PROCESSAMENTO -->
+            <div id="processing-screen" class="ad-screen">
+
+                <div class="processing-icon">
+                    <i class="fa-solid fa-spinner"></i>
+                </div>
+
+                <h2 class="ad-modal-title">
+                    A preparar a tua <span>oferta...</span>
+                </h2>
+
+                <p class="ad-modal-desc">
+                    Estamos a apresentar os detalhes da promoção. Aguarda um instante.
+                </p>
+
+                <div class="progress-track">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+
+                <p id="processing-status" class="processing-note">
+                    A verificar a oferta promocional...
+                </p>
+
             </div>
-        </header>
 
-        <!-- Secção: Projectos -->
-        <div class="section-header">
-            <span class="section-title">01 / Projectos</span>
+            <!-- TERCEIRA ETAPA: RESULTADO -->
+            <div id="result-screen" class="ad-screen result-screen">
+
+                <div class="result-icon">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+
+                <h2 class="result-title">
+                    Oferta disponível!
+                </h2>
+
+                <div class="result-amount">10 USD</div>
+
+                <p class="result-desc">
+                    A oferta promocional de 10 USD está anunciada para novos utilizadores. Cria a tua conta na Zulti e verifica os requisitos para receber o benefício.
+                </p>
+
+                <a
+                    href="https://zulti.com/?r=VN4FPWYRT9"
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    class="ad-action-btn withdraw-btn"
+                    onclick="closeZultiAd()"
+                >
+                    <span>SACAR AGORA</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <p class="result-notice">
+                    A atribuição da oferta depende das condições e da elegibilidade definidas pela Zulti. Esta página não confirma um crédito na tua conta.
+                </p>
+
+            </div>
+
         </div>
+    </div>
+</div>
 
-        <div class="projects-grid">
-            <!-- Cypher AI -->
-            <a href="https://cypher-ai-sigma.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card">
-                <div class="project-top">
-                    <div class="project-icon">
-                        <i class="fa-solid fa-terminal"></i>
-                    </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square arrow-diagonal"></i>
-                </div>
-                <div>
-                    <div class="project-title">
-                        Cypher AI
-                        <span class="badge-tag">v1.0</span>
-                    </div>
-                    <div class="project-desc">Assistente e ferramentas de IA</div>
-                </div>
-            </a>
+<div id="toast" class="toast">Link copiado para a área de transferência</div>
 
-            <!-- Cypher App Store -->
-            <a href="https://cypher-site-taupe.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card">
-                <div class="project-top">
-                    <div class="project-icon">
-                        <i class="fa-solid fa-layer-group"></i>
-                    </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square arrow-diagonal"></i>
-                </div>
-                <div>
-                    <div class="project-title">App Store</div>
-                    <div class="project-desc">Download gratuito dos meus apps</div>
-                </div>
-            </a>
-        </div>
+<script>
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-        <!-- Secção: Comunidade & Redes -->
-        <div class="section-header">
-            <span class="section-title">02 / Comunidade & Canais</span>
-        </div>
+    const overlay = document.getElementById('zulti-ad-overlay');
+    const closeBtn = document.getElementById('ad-close-btn');
+    const waitBadge = document.getElementById('ad-wait-badge');
 
-        <div class="links-list">
-            <!-- WhatsApp -->
-            <a href="https://whatsapp.com/channel/0029Vb6uL7E1yT1zYC3iPw11" target="_blank" rel="noopener noreferrer" class="link-row">
-                <div class="row-icon wa">
-                    <i class="fa-brands fa-whatsapp"></i>
-                </div>
-                <div class="row-content">
-                    <div class="row-title">Canal Oficial no WhatsApp</div>
-                    <div class="row-desc">Actualizações e ficheiros em primeira mão</div>
-                </div>
-                <i class="fa-solid fa-chevron-right row-arrow"></i>
-            </a>
+    let adCycleCount = 0;
+    let countdownInterval = null;
+    let reopenTimeout = null;
+    let processingTimeout = null;
 
-            <!-- YouTube -->
-            <a href="https://www.youtube.com/channel/UCKaQ4-2Z76yYuxqxEXJEWCg" target="_blank" rel="noopener noreferrer" class="link-row">
-                <div class="row-icon yt">
-                    <i class="fa-brands fa-youtube"></i>
-                </div>
-                <div class="row-content">
-                    <div class="row-title">CYPHER NET VPN</div>
-                    <div class="row-desc">Tutoriais técnicos e demonstrações</div>
-                </div>
-                <i class="fa-solid fa-chevron-right row-arrow"></i>
-            </a>
+    function showAdScreen(screenId) {
+        document.querySelectorAll('.ad-screen').forEach(screen => {
+            screen.classList.remove('active');
+        });
 
-            <!-- Facebook -->
-            <a href="https://www.facebook.com/profile.php?id=100069311973553" target="_blank" rel="noopener noreferrer" class="link-row">
-                <div class="row-icon fb">
-                    <i class="fa-brands fa-facebook-f"></i>
-                </div>
-                <div class="row-content">
-                    <div class="row-title">Página no Facebook</div>
-                    <div class="row-desc">Publicações e novidades da comunidade</div>
-                </div>
-                <i class="fa-solid fa-chevron-right row-arrow"></i>
-            </a>
-        </div>
+        document.getElementById(screenId).classList.add('active');
+    }
 
-        <footer>
-            <span>© <span id="year"></span> Santos Correia</span>
-            <span class="mono">CYPHER HUB</span>
-        </footer>
-    </main>
+    function resetAdScreens() {
+        clearTimeout(processingTimeout);
 
-    <div id="toast" class="toast">Link copiado para a área de transferência</div>
+        showAdScreen('offer-screen');
 
-    <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
+        const progress = document.getElementById('progress-fill');
+        progress.style.transition = 'none';
+        progress.style.width = '0%';
 
-        function sharePage() {
-            const shareData = {
-                title: 'Santos Correia — Cypher Hub',
-                text: 'Projectos, apps e canais oficiais:',
-                url: window.location.href
-            };
+        document.getElementById('processing-status').textContent =
+            'A verificar a oferta promocional...';
+    }
 
-            if (navigator.share) {
-                navigator.share(shareData).catch(() => {});
+    function setAdMessageByCycle() {
+        resetAdScreens();
+
+        const title = document.getElementById('zulti-ad-title');
+        const desc = document.getElementById('zulti-ad-desc');
+
+        if (adCycleCount === 0) {
+            title.innerHTML = '🎁 Ganhe <span>10 USD</span> na Zulti!';
+            desc.textContent =
+                'Aproveite esta oferta promocional para novos utilizadores. Descubra como participar e consulte as condições na plataforma.';
+        } else {
+            title.innerHTML = 'Ainda não aproveitaste os <span>10 USD?</span>';
+            desc.textContent =
+                'Conhece a oferta promocional da Zulti, cria a tua conta e verifica as condições para novos utilizadores.';
+        }
+    }
+
+    function startFiveSecondCloseTimer() {
+        clearInterval(countdownInterval);
+
+        let secondsLeft = 5;
+
+        closeBtn.classList.remove('visible');
+        waitBadge.style.display = 'inline-block';
+        waitBadge.textContent = `Fechar em ${secondsLeft}s`;
+
+        countdownInterval = setInterval(() => {
+            secondsLeft -= 1;
+
+            if (secondsLeft > 0) {
+                waitBadge.textContent = `Fechar em ${secondsLeft}s`;
             } else {
-                navigator.clipboard.writeText(window.location.href).then(() => {
-                    showToast();
-                });
+                clearInterval(countdownInterval);
+                waitBadge.style.display = 'none';
+                closeBtn.classList.add('visible');
             }
-        }
+        }, 1000);
+    }
 
-        function showToast() {
-            const toast = document.getElementById('toast');
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 2500);
+    function startOfferProcessing() {
+        clearTimeout(processingTimeout);
+
+        showAdScreen('processing-screen');
+
+        const progress = document.getElementById('progress-fill');
+
+        progress.style.transition = 'none';
+        progress.style.width = '0%';
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                progress.style.transition = 'width 2.4s linear';
+                progress.style.width = '100%';
+            });
+        });
+
+        processingTimeout = setTimeout(() => {
+            document.getElementById('processing-status').textContent =
+                'Preparação concluída!';
+
+            showAdScreen('result-screen');
+        }, 2500);
+    }
+
+    function openZultiAd() {
+        clearTimeout(reopenTimeout);
+
+        setAdMessageByCycle();
+
+        overlay.classList.add('active');
+        startFiveSecondCloseTimer();
+    }
+
+    function closeZultiAd() {
+        clearInterval(countdownInterval);
+        clearTimeout(reopenTimeout);
+        clearTimeout(processingTimeout);
+
+        overlay.classList.remove('active');
+        adCycleCount += 1;
+
+        reopenTimeout = setTimeout(() => {
+            openZultiAd();
+        }, 15000);
+    }
+
+    // Aparece logo ao entrar na página
+    window.addEventListener('DOMContentLoaded', () => {
+        openZultiAd();
+    });
+
+    function sharePage() {
+        const shareData = {
+            title:'Santos — Cypher Hub',
+            text:'Projectos, apps e canais oficiais:',
+            url:window.location.href
+        };
+
+        if (navigator.share) {
+            navigator.share(shareData).catch(() => {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                showToast();
+            }).catch(() => {
+                showToast('Não foi possível copiar o link');
+            });
+        } else {
+            showToast('Partilha não disponível neste navegador');
         }
-    </script>
+    }
+
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+
+        if (message) toast.textContent = message;
+
+        toast.classList.add('show');
+
+        setTimeout(() => {
+            toast.classList.remove('show');
+            toast.textContent = 'Link copiado para a área de transferência';
+        }, 2500);
+    }
+</script>
+
 </body>
 </html>
 
